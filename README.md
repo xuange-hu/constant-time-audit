@@ -1,4 +1,5 @@
 # constant-time-audit
+[![ci](https://github.com/xuange-hu/constant-time-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/constant-time-audit/actions/workflows/ci.yml)
 
 **静态揪出密码实现里的时序侧信道候选点——不调编译器、不跑机器码、零依赖。**
 
