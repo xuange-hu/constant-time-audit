@@ -15,9 +15,9 @@ constant-time-audit --help  # 装完直接可用；不想装就用 python -m con
 
 ```bash
 printf 'int verify(unsigned char *key) {\n  if (key[0] == 0x01) return 1;\n  if (memcmp(tag, expected, 16) == 0) return 1;\n}\n' > /tmp/v.c
-python -m constant-time-audit /tmp/v.c
-python -m constant-time-audit /tmp/v.c --format json
-python -m constant-time-audit /tmp/v.c --fail-on high   # CI 门禁
+python -m constant_time_audit /tmp/v.c
+python -m constant_time_audit /tmp/v.c --format json
+python -m constant_time_audit /tmp/v.c --fail-on high   # CI 门禁
 ```
 
 真实输出：
@@ -25,9 +25,10 @@ python -m constant-time-audit /tmp/v.c --fail-on high   # CI 门禁
 ```
 constant-time-audit: /tmp/v.c -> 3 finding(s)
   high   CTA001 /tmp/v.c:2 branch on secret-derived value :: 'if (key[0] == 0x01) return 1;'
-  medium CTA003 /tmp/v.c:2 secret-dependent table lookup :: 'if (key[0]...'
-  high   CTA004 /tmp/v.c:3 early-exit comparison :: 'if (memcmp(tag, expected, 16)...'
-note: heuristic review candidates only...
+  high   CTA002 /tmp/v.c:2 data-dependent branch over secret :: 'if (key[0] == 0x01) return 1;'
+  high   CTA004 /tmp/v.c:3 early-exit comparison on authentication tag :: 'if (memcmp(tag, expected, 16) == 0) return 1;'
+note: heuristic review candidates only: constant-time code may legitimately match these patterns, and non-constant code may evade them
+total: 3 finding(s) across 1 file(s)
 ```
 
 ## 为什么不一样
@@ -40,7 +41,7 @@ note: heuristic review candidates only...
 ## 验证
 
 ```bash
-PYTHONPATH=src python -m pytest -q -o addopts=
+PYTHONPATH=src python -m pytest -q
 ```
 
 ## 扩展方向
