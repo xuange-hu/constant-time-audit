@@ -4,6 +4,13 @@
 
 5 条规则扫描密钥分支、非常量时间查表、早退比较等模式，每条给出 `文件:行号` 与原始代码行。
 
+## 安装
+
+```bash
+pip install "git+https://github.com/xuange-hu/constant-time-audit.git"
+constant-time-audit --help  # 装完直接可用；不想装就用 python -m constant_time_audit
+```
+
 ## 3 步跑通
 
 ```bash

@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Static heuristic auditor for timing side channels in cryptographic code"
 requires-python = ">=3.10"
 dependencies = []
+license = { text = "MIT" }
 
 [project.scripts]
 constant-time-audit = "constant_time_audit.__main__:main"
