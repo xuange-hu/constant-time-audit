@@ -33,6 +33,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fail-on", choices=(*SEV, "none"), default="none")
     args = ap.parse_args(argv)
 
+    if not os.path.exists(args.path):
+        print(f"constant-time-audit: error: path does not exist: {args.path}", file=sys.stderr)
+        return 2
     targets = []
     if os.path.isdir(args.path):
         for root, _dirs, files in os.walk(args.path):
@@ -44,8 +47,12 @@ def main(argv: list[str] | None = None) -> int:
 
     reports = []
     for target in sorted(targets):
-        with open(target, encoding="utf-8", errors="replace") as fh:
-            reports.append(audit(fh.read(), path=target))
+        try:
+            with open(target, encoding="utf-8", errors="replace") as fh:
+                reports.append(audit(fh.read(), path=target))
+        except OSError as exc:
+            print(f"constant-time-audit: error: {exc}", file=sys.stderr)
+            return 2
 
     if args.format == "json":
         print(json.dumps([r.as_dict() for r in reports], indent=2, ensure_ascii=False))

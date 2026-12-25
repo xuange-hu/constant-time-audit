@@ -46,3 +46,9 @@ def test_cli_formats_and_gate(tmp_path):
     assert txt.returncode == 0 and "CTA001" in txt.stdout
     assert json.loads(js.stdout)[0]["count"] >= 1
     assert gate.returncode in (0, 1)
+
+
+def test_missing_path_exits_two_without_traceback(capsys):
+    from constant_time_audit.__main__ import main as cli_main
+    assert cli_main(["/nonexistent-cta-path"]) == 2
+    assert "path does not exist" in capsys.readouterr().err
